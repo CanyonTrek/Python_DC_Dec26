@@ -6,22 +6,29 @@
 """
     DocString
 """
+import sys
 import re
 
 # Example of a user function with optional parameter
 # passing and default values
 def search_pattern(pattern=r"^.{19}$", file=r"f:\labs\words"):
     fh_in = open(file, mode="rt")
-    reobj = re.compile(pattern) # PRECOMPILE pattern ONCE ONLY
 
     for line in fh_in:
-        m = reobj.search(line) # Match precompiled pattern against current line
+        m = re.search(pattern, line) # Match  pattern against current line
         if m:
             print(f"Matched {m.group()} on {line.rstrip()}")
 
     fh_in.close()
     return None
 
+def main():
+    search_pattern()
+    search_pattern(r"[aeiou]{4}", r"f:\labs\words")
+    return None
 
-search_pattern()
-search_pattern(r"[aeiou]{4}", r"f:\labs\words")
+if __name__ == "__main__":
+    import cProfile
+    cProfile.run("main()")
+    # main()
+    sys.exit(0)

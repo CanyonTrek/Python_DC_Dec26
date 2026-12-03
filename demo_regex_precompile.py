@@ -7,15 +7,30 @@
     DocString
 """
 import re
+import sys
 
-fh_in = open(r"f:\labs\words", mode="rt")
+# Example of a user function with optional parameter
+# passing and default values
+def search_pattern(pattern=r"^.{19}$", file=r"f:\labs\words"):
+    fh_in = open(file, mode="rt")
+    reobj = re.compile(pattern) # COMPILE pattern only once
 
-reobj = re.compile(r"^(.)(.).\2\1$") # PRECOMPILE pattern ONCE ONLY
+    for line in fh_in:
+        m = reobj.search(line)  # Match precompiled pattern against current line
+        if m:
+            print(f"Matched {m.group()} on {line.rstrip()}")
 
-for line in fh_in:
-    # m = re.search(r"^(.)(.).\2\1$", line)  # Match 5 char palindromes
-    m = reobj.search(line) # Match precompiled pattern against current line
-    if m:
-        print(f"Matched {m.group()} on {line.rstrip()} - {m.start()}-{m.end()}")
+    fh_in.close()
+    return None
 
-fh_in.close()
+def main():
+    search_pattern()
+    search_pattern(r"[aeiou]{4}", r"f:\labs\words")
+    return None
+
+if __name__ == "__main__":
+    import cProfile
+    # cProfile.run("main()") # Analysis output to STDOUT
+    cProfile.run("main()", "stats.prof") # Analysis output to a file c:\ python -m pstats stats.prof
+    # main()
+    sys.exit(0)
